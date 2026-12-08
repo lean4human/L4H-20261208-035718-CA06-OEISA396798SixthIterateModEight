@@ -24,6 +24,30 @@
           "value": "结合 $0,1,2,3$ 次项的余数 $0,1,6,4$，此猜想确定了第六次复合迭代在模 $8$ 下的完整形式幂级数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees zero through three of the sixth iterate have residues 0, 1, 6 and 4. The first included degree is 4, where 6³ is divisible by 8. Degree 3 is excluded and has residue 4.",
+        "correspondence": {
+          "conclusion": "For each natural n satisfying 3 < n, integer divisibility by 8 of the coefficient of degree n in the sixth iterate is precisely zero residue modulo 8.",
+          "correspondence": "The two frozen languages and the Lean target use the same coefficient ring, fixed point, substitution, index bound and modulus. Existence and uniqueness identify the quantified A with the OEIS series.",
+          "definitions": "The opening of OEIS %F explains that the superscript counts compositional iterations. The frozen Lean recurrence starts with PowerSeries.X and substitutes A into the preceding iterate.",
+          "hypotheses": "The series starts at degree one, and OEIS %F equation (1.a) is A = X + A∘4 · A∘5 with ordinary multiplication. This gives the two frozen hypotheses on A : PowerSeries ℤ.",
+          "reviewer": "site-review-8Gl0kDO9c1GlAftKLVrUtgZIhhDN33Yh57qnK3xn9VI",
+          "scope": "This is the full sixth OEIS clause. The first conjecture’s historical correction from n = 1 to n = 2 concerns the first iterate. The distinct second clause has the same tail bound but uses the second iterate.",
+          "source_statement": "OEIS A396798 revision #3 COMMENTS records Hanna’s sixth clause verbatim: Conjecture: [x^n] A^6(x) == 0 (mod 8) for n > 3. Revision #19 repeats it, and Goyal reproduces it in §1.1 on p. 2."
+        },
+        "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution provides ordinary power series and substitution with zero constant term. The target does not assume a coefficient congruence. The local proof uses TrureTuring’s third-iterate result and proves the required composition and reduction.",
+        "domains": "The coefficient ring is ℤ. Both iteration and coefficient degree use natural indices. Under the two fixed-point hypotheses the universal Lean quantifier ranges over exactly the unique source series.",
+        "evidence": {
+          "audit_sha256": "b1761661cfae62a0faac1bfb0461656a4bb5f1c3166a1bad7028725822560c7c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b6e6dae11ff12a3a90bc5ae7689b7b92d53d76a6f491c1bbf97be59c345cefc"
+        },
+        "nonvacuity": "Goyal’s Lemma 4.1 for r = 4 over ℤ gives a unique normalized fixed point. The equation and zero constant term force linear coefficient 1, so this normalization adds no premise. The independent Lean audit also proves existence and uniqueness for the two frozen hypotheses.",
+        "preparer": "site-publication-8d68c7b64837cd1ebd8fce578c6c80d313ceca1b",
+        "reviewer": "site-review-8Gl0kDO9c1GlAftKLVrUtgZIhhDN33Yh57qnK3xn9VI",
+        "source_sha256": "d4e9ee8c7a51ad333f043ba34952a58119cf4cea032cb058df20f08ca764655d",
+        "target_digest": "a03bb9aa2af794e4075d98ff7363e6a080d0a8643d7b144a698b3d6062977e5b"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "8d68c7b64837cd1ebd8fce578c6c80d313ceca1b",
         "sha256": "d4e9ee8c7a51ad333f043ba34952a58119cf4cea032cb058df20f08ca764655d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a03bb9aa2af794e4075d98ff7363e6a080d0a8643d7b144a698b3d6062977e5b"
     }
   }
