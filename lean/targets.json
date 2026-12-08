@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-035718-CA06-OEISA396798SixthIterateModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb Z[[x]]$ be the unique ordinary formal power series with $A(0)=0$ satisfying\n$$A(x)=x+A^{\\circ4}(x)\\,A^{\\circ5}(x).$$\nDefine $A^{\\circ0}(x)=x$ and $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$ for $k\\ge 0$. The product in the equation is the ordinary formal power series product. Prove Hanna’s sixth conjecture.\n$$[x^n]A^{\\circ6}(x)\\equiv 0\\pmod{8}\\qquad\\text{for every }n>3.$$",
+          "title": "OEIS A396798 sixth compositional iterate modulo 8",
+          "value": "Together with the low-degree residues $0,1,6,4$ in degrees $0,1,2,3$, this determines the entire sixth compositional iterate modulo $8$."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb Z[[x]]$ 是满足 $A(0)=0$ 及下式的唯一普通形式幂级数。\n$$A(x)=x+A^{\\circ4}(x)\\,A^{\\circ5}(x).$$\n令 $A^{\\circ0}(x)=x$，且对 $k\\ge 0$ 令 $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$。方程中的乘积是普通形式幂级数的乘积。证明 Hanna 的第六条猜想。\n$$[x^n]A^{\\circ6}(x)\\equiv 0\\pmod{8}\\qquad\\text{对每个 }n>3\\text{ 成立。}$$",
+          "title": "OEIS A396798 的第六次复合迭代模 8",
+          "value": "结合 $0,1,2,3$ 次项的余数 $0,1,6,4$，此猜想确定了第六次复合迭代在模 $8$ 下的完整形式幂级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396798, revision #3, June 16, 2026, COMMENTS, sixth inserted clause (“Conjecture: [x^n] A^6(x) == 0 (mod 8) for n > 3.”). Revision #19 %F gives the iteration convention and equation (1.a).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the coefficient congruence in OEIS A396798 in 2026. Dev D. Goyal’s October 2026 preprint proves it in Corollary 3.2 and documents the accompanying Lean formalization written by ChatGPT (OpenAI) for Goyal. The Lean4Human candidate separately derives the sixth iterate by composing the third iterate with itself, using the pinned TrureTuring third-iterate theorem.",
+        "revision": "8d68c7b64837cd1ebd8fce578c6c80d313ceca1b",
+        "sha256": "d4e9ee8c7a51ad333f043ba34952a58119cf4cea032cb058df20f08ca764655d"
+      },
+      "state": "preparing",
+      "target_digest": "a03bb9aa2af794e4075d98ff7363e6a080d0a8643d7b144a698b3d6062977e5b"
+    }
+  }
 }
