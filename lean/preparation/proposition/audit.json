@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With A(0) = 0, each compositional iterate has constant term zero. The product has no terms of degree zero or one, so the fixed point has linear coefficient 1.",
+      "clause": "ordinary-series-and-fixed-point",
+      "conclusion": "The two hypotheses identify the source series in the universal proposition.",
+      "definitions": "PowerSeries ℤ is ℤ[[X]], and the two iterates are multiplied by ordinary Cauchy multiplication.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution provides ordinary power series and substitution with zero constant term. The target does not assume a coefficient congruence. The local proof uses TrureTuring’s third-iterate result and proves the required composition and reduction.",
+      "hypotheses": "Zero constant term comes from the OEIS sum starting at n = 1. Formula (1.a) fixes the ordinary product of the fourth and fifth iterates.",
+      "nonvacuity": "Goyal’s Lemma 4.1 for r = 4 over ℤ gives a unique normalized fixed point. The equation and zero constant term force linear coefficient 1, so this normalization adds no premise. The independent Lean audit also proves existence and uniqueness for the two frozen hypotheses.",
+      "quantifiers": "The coefficient ring is ℤ. Both iteration and coefficient degree use natural indices. Under the two fixed-point hypotheses the universal Lean quantifier ranges over exactly the unique source series.",
+      "scope_and_credit": "Hanna specified the source equation. Goyal’s Lemma 4.1 gives the normalized solution and uniqueness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero iterate is X and the first is A. Both and all successors have zero constant term.",
+      "clause": "compositional-iteration",
+      "conclusion": "The Lean indices 4 and 5 are the two factors in the fixed point, and index 6 is the iteration used in coefficient extraction.",
+      "definitions": "The base iterate is X, and .subst A at the successor is ordinary formal composition on the right by A.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution provides ordinary power series and substitution with zero constant term. The target does not assume a coefficient congruence. The local proof uses TrureTuring’s third-iterate result and proves the required composition and reduction.",
+      "hypotheses": "The given zero constant term makes the substitutions legitimate.",
+      "nonvacuity": "Goyal’s Lemma 4.1 for r = 4 over ℤ gives a unique normalized fixed point. The equation and zero constant term force linear coefficient 1, so this normalization adds no premise. The independent Lean audit also proves existence and uniqueness for the two frozen hypotheses.",
+      "quantifiers": "The recurrence defines A∘k for every k : ℕ, including zero.",
+      "scope_and_credit": "The OEIS %F definition of the superscript and Goyal §1.1 agree on composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero through three of the sixth iterate have residues 0, 1, 6 and 4. The first included degree is 4, where 6³ is divisible by 8. Degree 3 is excluded and has residue 4.",
+      "clause": "sixth-iterate-tail",
+      "conclusion": "(8 : ℤ) ∣ coeff n expresses the original congruence to zero, in the direction of proving the conjecture.",
+      "definitions": "PowerSeries.coeff n extracts the ordinary integer coefficient of degree n.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution provides ordinary power series and substitution with zero constant term. The target does not assume a coefficient congruence. The local proof uses TrureTuring’s third-iterate result and proves the required composition and reduction.",
+      "hypotheses": "The source hypotheses select the unique series A and the degree condition is exactly 3 < n.",
+      "nonvacuity": "Goyal’s Lemma 4.1 for r = 4 over ℤ gives a unique normalized fixed point. The equation and zero constant term force linear coefficient 1, so this normalization adds no premise. The independent Lean audit also proves existence and uniqueness for the two frozen hypotheses.",
+      "quantifiers": "For every natural n > 3, equivalently every natural n ≥ 4, and every A satisfying the two source hypotheses.",
+      "scope_and_credit": "Hanna’s sixth clause, unchanged between the verified revision #3 addition and revision #19. Corollary 3.2 p. 7 with k = 6 and §4.4 p. 10 prove the full range. The preprint and its accompanying Lean work are credited separately from the local candidate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b6e6dae11ff12a3a90bc5ae7689b7b92d53d76a6f491c1bbf97be59c345cefc",
+  "repository": "lean4human/L4H-20261208-035718-CA06-OEISA396798SixthIterateModEight",
+  "reviewer_operation": "site-review-8Gl0kDO9c1GlAftKLVrUtgZIhhDN33Yh57qnK3xn9VI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript clauses jointly specify the integer series, both fixed-point conditions, all compositional iterates needed in the formula, and the residue at every n > 3. These are the exact frozen Lean fragments. OEIS revision #3 and revision #19 fix the wording, and the p. 7 row of Corollary 3.2 together with §4.4 verifies the precise conclusion. The existence and uniqueness argument covers the source series under the stated hypotheses.",
+  "source_digest": "d4e9ee8c7a51ad333f043ba34952a58119cf4cea032cb058df20f08ca764655d",
+  "target_id": "proposition"
+}
